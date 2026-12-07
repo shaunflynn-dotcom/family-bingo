@@ -5,7 +5,7 @@ Multiplayer bingo for iPhones on your home Wi-Fi. One computer (a Mac, PC or any
 ## Run it
 
 ```bash
-git clone https://github.com/<you>/family-bingo.git
+git clone https://github.com/shaunflynn-dotcom/family-bingo.git
 cd family-bingo
 npm install      # first time only
 npm start
