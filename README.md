@@ -30,7 +30,7 @@ If the Mac's IP changes, a printed QR stops working. Give the Mac a fixed IP (a 
 
 ## How to play
 
-1. Show the QR sign (`/qr`). Each player scans it with the iPhone Camera, taps the link and enters a name.
+1. Show the QR sign (`/qr`). Users can also enter the IP address with port number directly in a web browser. Each player scans it with the iPhone Camera, taps the link and enters a name.
 2. Before the game, any player can open **⚙️ Game settings** on their phone to pick the card type (numbers or Christmas pictures), the look, the win pattern and the speed.
 3. Each player taps their **FREE** space when they're ready. Everyone sees who has joined and who's ready (✅ or ⏳). Tapping FREE again undoes it.
 4. When every connected player has tapped FREE, a 5 second countdown runs and the game **starts by itself**. If someone un-taps or a new player joins during the countdown, it cancels.
