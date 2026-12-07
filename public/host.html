@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+  <title>Home Bingo · Caller</title>
+</head>
+<body>
+  <div id="pinGate" class="join hidden">
+    <h1>Caller screen</h1>
+    <form id="pinForm" style="display:grid; gap:12px">
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="Host PIN" />
+      <button>Unlock</button>
+    </form>
+  </div>
+
+  <button id="enableVoice" class="voice-banner hidden">🔊 Click here to turn on the caller voice</button>
+
+  <main id="hostMain" class="host">
+    <div class="stack">
+      <div class="panel big-call">
+        <div id="ball" class="ball"><small id="ballLetter"></small><b id="ballNum">–</b></div>
+        <div class="stack" style="gap:10px">
+          <div class="logo" style="justify-content:flex-start"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+          <div class="muted"><span id="callCount">0</span> called · <span id="remaining">75</span> left</div>
+          <div>Playing for: <b id="patternName"></b></div>
+          <div id="phaseMsg" class="muted"></div>
+          <div id="winners" style="font-weight:800; font-size:20px"></div>
+        </div>
+      </div>
+
+      <div class="panel controls">
+        <button id="drawBtn" class="draw-btn">Start now</button>
+        <select id="modeSel" title="Card type"></select>
+        <select id="patternSel" title="Pattern"></select>
+        <select id="themeSel" title="Look"></select>
+        <select id="speedSel" title="Time between calls"></select>
+        <button id="newGameBtn" class="secondary">New game</button>
+        <label style="display:flex; gap:6px; align-items:center"><input type="checkbox" id="speak" style="width:auto" checked /> Announce aloud</label>
+        <select id="voiceSel" title="Voice"></select>
+        <button id="testVoice" class="secondary" style="padding:10px 16px">🔊 Test voice</button>
+        <span class="muted" style="font-size:13px">Optional screen. Games start by themselves once everyone taps FREE.</span>
+      </div>
+
+      <div class="panel"><div id="board" class="board"></div></div>
+    </div>
+
+    <aside class="stack">
+      <div class="panel stack qr">
+        <h3>Join on your iPhone</h3>
+        <img id="qr" alt="QR code to join" />
+        <div class="url" id="joinUrl"></div>
+        <p class="muted" style="margin:0; font-size:13px">Open the Camera app, point it at the code, tap the link. Phones must be on the same Wi-Fi.</p>
+      </div>
+      <div class="panel stack">
+        <h3>Players (<span id="playerCount">0</span>)</h3>
+        <ul id="players" class="players"></ul>
+      </div>
+      <div class="panel stack">
+        <h3>Activity</h3>
+        <ul id="log" class="log"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/theme.js"></script>
+  <script src="/host.js"></script>
+</body>
+</html>

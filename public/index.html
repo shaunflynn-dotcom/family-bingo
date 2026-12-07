@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bingo" />
+  <meta name="theme-color" content="#1b1340" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <title>Home Bingo</title>
+</head>
+<body>
+  <!-- Join screen -->
+  <section id="join" class="join hidden">
+    <div class="logo"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+    <h1>Home Bingo</h1>
+    <form id="joinForm" style="display:grid; gap:12px">
+      <input id="nameInput" placeholder="Your name" maxlength="20" autocomplete="nickname" required />
+      <button type="submit">Get my card</button>
+    </form>
+    <p class="muted" id="connMsg">Connecting…</p>
+  </section>
+
+  <!-- Game screen -->
+  <section id="game" class="player hidden">
+    <div class="topbar">
+      <span><span id="dot" class="status-dot"></span><b id="myName"></b></span>
+      <button id="rosterBtn" class="secondary roster-btn">👥 <span id="rosterCount">0</span></button>
+    </div>
+
+    <div id="lobby" class="lobby hidden">
+      <div id="lobbyMsg" class="lobby-msg"></div>
+      <div class="muted" id="lobbyCount"></div>
+      <button id="playAgainBtn" class="hidden">Play again</button>
+      <details id="settings" class="settings">
+        <summary>⚙️ Game settings</summary>
+        <label>Card type <select id="optMode"></select></label>
+        <label>Look <select id="optTheme"></select></label>
+        <label>Win pattern <select id="optPattern"></select></label>
+        <label>Speed <select id="optSpeed"></select></label>
+      </details>
+    </div>
+
+    <div id="roster" class="roster hidden"></div>
+
+    <div id="winnerBanner" class="winner-banner hidden"></div>
+
+    <div class="callout">
+      <div id="ball" class="ball"><small id="ballLetter"></small><b id="ballNum">–</b></div>
+      <div style="display:grid; gap:6px">
+        <span class="muted" style="font-size:13px">Recent calls · <span id="callCount"></span></span>
+        <div id="recent" class="recent"></div>
+      </div>
+    </div>
+
+    <div id="card" class="card"></div>
+    <div class="pattern muted">Play for: <b id="patternName"></b></div>
+
+    <button id="bingoBtn" class="bingo-btn">BINGO!</button>
+
+    <div class="toggles">
+      <label><input type="checkbox" id="autoMark" /> Auto-mark</label>
+      <label><input type="checkbox" id="hints" checked /> Show missed</label>
+      <button id="newCardBtn" class="secondary" style="padding:6px 12px; font-size:13px">New card</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/theme.js"></script>
+  <script src="/player.js"></script>
+</body>
+</html>

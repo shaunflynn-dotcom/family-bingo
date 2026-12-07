@@ -1,0 +1,8 @@
+{
+  "name": "Home Bingo",
+  "short_name": "Bingo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1b1340",
+  "theme_color": "#1b1340"
+}

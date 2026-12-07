@@ -1,0 +1,100 @@
+# Family Bingo
+
+Multiplayer bingo for iPhones on your home Wi-Fi. One computer (a Mac, PC or anything with Node 18+) runs a small server; everyone plays in Safari. No App Store, no accounts, nothing leaves your network.
+
+## Run it
+
+```bash
+git clone https://github.com/<you>/family-bingo.git
+cd family-bingo
+npm install      # first time only
+npm start
+```
+
+The terminal prints the addresses:
+
+- **Players:** `http://<your-mac-ip>:3000/` (open on each iPhone)
+- **Printable QR sign:** `http://<your-mac-ip>:3000/qr`
+- **TV / control screen (optional):** `http://<your-mac-ip>:3000/host`
+
+There is no caller. The game runs itself from the phones.
+
+The first time, macOS may ask whether to allow incoming connections for `node`. Click **Allow**, or the phones won't be able to connect.
+
+## QR code to join
+
+- **Printable sign:** open `http://localhost:3000/qr` on the Mac while the game runs. It shows a big QR code for the right address (in Christmas colors if that look is on). Print it or put it on the TV.
+- **Image file:** `npm run qr` saves `join-qr.png` in this folder. To use a specific address: `npm run qr -- 192.168.1.50`
+
+If the Mac's IP changes, a printed QR stops working. Give the Mac a fixed IP (a DHCP reservation on the router) so the sign keeps working.
+
+## How to play
+
+1. Show the QR sign (`/qr`). Each player scans it with the iPhone Camera, taps the link and enters a name.
+2. Before the game, any player can open **⚙️ Game settings** on their phone to pick the card type (numbers or Christmas pictures), the look, the win pattern and the speed.
+3. Each player taps their **FREE** space when they're ready. Everyone sees who has joined and who's ready (✅ or ⏳). Tapping FREE again undoes it.
+4. When every connected player has tapped FREE, a 5 second countdown runs and the game **starts by itself**. If someone un-taps or a new player joins during the countdown, it cancels.
+5. The server draws in random order, one call every few seconds (6 by default). Each phone shows the latest call.
+6. Players tap squares to dab them. When they have the pattern, they tap **BINGO!**
+7. The server checks the card. A real bingo ends the game for everyone; a false one only tells that player "Not yet!"
+8. Everyone taps **Play again**. When all have tapped it, fresh cards are dealt and the next game starts after the countdown.
+
+Tips for players:
+
+- Tap **👥** at the top to see who's playing during the game.
+- **Auto-mark** dabs called numbers automatically (good for little kids).
+- **Show missed** outlines called numbers you haven't dabbed yet.
+- **New card** is available before the game starts.
+- Share → **Add to Home Screen** in Safari makes it open full screen like an app.
+- If a phone sleeps or Safari reloads, it rejoins with the same card. Calls pause while no phone is connected.
+
+## Game options
+
+Set on any phone under **⚙️ Game settings** (only between games, so nobody can change things mid-round):
+
+- **Card type:** *Numbers (1 to 75)*, *Christmas pictures* or *New Year's pictures*. Picture cards use 24 of 48 items (Santa, Reindeer, Hot Cocoa… or Fireworks, Champagne, Midnight Kiss, 12 Grapes…) plus a FREE center. Switching card type deals everyone a new card, so they tap FREE again.
+- **Look:** *Classic*, *Christmas* (red and green with falling snow) or *New Year's* (midnight blue and gold with falling confetti). Any look works with any card type.
+- **Win pattern:** any line, four corners, letter X, picture frame, blackout.
+- **Speed:** a call every 4, 6, 8, 10 or 15 seconds.
+
+Pictures are 3D illustrations from Microsoft's Fluent Emoji set (MIT license), stored in `public/img/`. To add or swap a picture, edit `CHRISTMAS_ITEMS` or `NEW_YEAR_ITEMS` in `server.js` (keep at least 24 each) and point its entry in `CHRISTMAS_ITEMS_IMG` / `NEW_YEAR_ITEMS_IMG` at a PNG in `public/img/`. If an image is missing, the emoji is shown instead. New patterns go in `PATTERNS` and `hasBingo()`.
+
+## Optional TV / control screen
+
+Open `/host` on the Mac, a TV (AirPlay) or an iPad. It shows the big current call, the board of everything called, the QR code, the player list and an activity log, and it **speaks each call aloud**: "B, 12. B, 12." for numbers (said twice) or "Reindeer." for Christmas pictures. Browsers only allow speech after a click, so click the red banner at the top once when you open the page. Use **Test voice** to check the volume, pick a different voice from the dropdown, or untick **Announce aloud** to mute it. It also has **Pause / Resume**, **Start now** (skip waiting for slow players), **New game**, and the same settings as the phones. The game works fine without it.
+
+## Options
+
+```bash
+PORT=8080 npm start               # use a different port
+HOST_PIN=1234 npm start           # require a PIN to open /host
+MIN_PLAYERS=2 npm start           # don't auto-start until at least 2 players are ready
+BINGO_MODE=christmas BINGO_THEME=christmas npm start   # start with Christmas settings
+BINGO_MODE=newyear BINGO_THEME=newyear npm start       # start with New Year's settings
+BINGO_SPEED=8 npm start           # seconds between calls
+BINGO_COUNTDOWN=10 npm start      # seconds of countdown
+BINGO_PATTERN=blackout npm start  # line | corners | x | frame | blackout
+```
+
+(Phones can still change card type, look, pattern and speed in Game settings.)
+
+## Project layout
+
+```
+server.js            HTTP + WebSocket server, game rules, bingo checking
+public/index.html    player screen (iPhone)
+public/player.js     player logic
+public/host.html     optional TV / control screen
+public/host.js       its logic
+public/style.css     shared styles (incl. Christmas look)
+public/theme.js      switches the look and adds the snow
+public/qr.html       printable "Scan to play" sign
+make-qr.js           saves join-qr.png (npm run qr)
+```
+
+Game state lives in memory, so restarting the server ends the current game (phones will prompt to rejoin).
+
+## Credits
+
+- Christmas and New Year's pictures: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, MIT License.
+- Built with [Claude](https://claude.ai).
