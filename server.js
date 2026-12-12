@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import QRCode from 'qrcode';
+import { lanAddress, lanCandidates } from './lan.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -18,21 +19,6 @@ const COUNTDOWN_MS = (Number.isFinite(countdownSec) && countdownSec >= 0 ? count
 
 // ---------- helpers ----------
 
-function lanAddress() {
-  const candidates = [];
-  for (const list of Object.values(os.networkInterfaces())) {
-    for (const net of list || []) {
-      if (net.family === 'IPv4' && !net.internal) candidates.push(net.address);
-    }
-  }
-  return (
-    candidates.find((a) => a.startsWith('192.168.')) ||
-    candidates.find((a) => a.startsWith('10.')) ||
-    candidates.find((a) => /^172\.(1[6-9]|2\d|3[01])\./.test(a)) ||
-    candidates[0] ||
-    'localhost'
-  );
-}
 
 function shuffle(arr) {
   const a = [...arr];
@@ -706,7 +692,7 @@ setInterval(() => {
 server.listen(PORT, '0.0.0.0', async () => {
   // BINGO_PUBLIC_HOST overrides the address in the join link and QR code, for servers
   // with several network adapters (Hyper-V, VPN) where the guess picks the wrong one.
-  joinUrl = `http://${process.env.BINGO_PUBLIC_HOST || lanAddress()}:${PORT}/`;
+  joinUrl = `http://${process.env.BINGO_PUBLIC_HOST || (await lanAddress())}:${PORT}/`;
   joinQr = await QRCode.toDataURL(joinUrl, { margin: 1, width: 720, errorCorrectionLevel: 'M' });
   console.log('\n  Family Bingo is running!\n');
   console.log(`  Players (iPhones): ${joinUrl}`);
@@ -714,6 +700,12 @@ server.listen(PORT, '0.0.0.0', async () => {
   console.log(`  Printable QR:      ${joinUrl}qr`);
   console.log(`  (The caller screen is optional. Games start by themselves once everyone taps FREE.)`);
   if (HOST_PIN) console.log('  Caller screen is PIN protected.');
+  const others = lanCandidates().filter((c) => !joinUrl.includes(`//${c.address}:`));
+  if (others.length) {
+    console.log('\n  Wrong address? This computer also has:');
+    for (const c of others) console.log(`    ${c.address.padEnd(16)} ${c.name}${c.virtual ? '  (virtual adapter)' : ''}`);
+    console.log('  To use one of them, set BINGO_PUBLIC_HOST (on Windows: windows\\settings.cmd).');
+  }
   console.log('\n  Press Ctrl+C to stop.\n');
 });
 

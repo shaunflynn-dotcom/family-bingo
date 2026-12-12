@@ -36,7 +36,7 @@ The installer also opens the firewall port for your private network and prints t
 
 **Settings on Windows:** edit `windows\settings.cmd` (remove `rem ` from a line to turn it on), then restart the game or run `install-service.bat` again. It covers the port, the address in the QR code, minimum players, starting card type and look, speed and the caller PIN.
 
-**Wrong address in the QR code?** Servers often have extra network adapters (Hyper-V, VPN), so the automatic guess can pick the wrong one. Set `BINGO_PUBLIC_HOST` in `windows\settings.cmd` to the server's real LAN address, like `192.168.1.50`.
+**Wrong address in the QR code?** The game asks the computer which network adapter it uses to reach the internet and skips virtual adapters (VMware, VirtualBox, Hyper-V/WSL, Docker, Podman, VPNs). If it still picks the wrong one, the startup window lists the computer's other addresses. Set `BINGO_PUBLIC_HOST` in `windows\settings.cmd` (or before `npm start` on a Mac) to the right one, like `192.168.1.50`.
 
 **Quick start on Windows and the firewall:** the first time, Windows asks whether to allow Node.js on networks. Allow it on **Private** networks. If phones still can't connect, make sure the server's network is set to Private, not Public.
 
@@ -110,6 +110,7 @@ public/style.css     shared styles (incl. Christmas look)
 public/theme.js      switches the look and adds the snow
 public/qr.html       printable "Scan to play" sign
 make-qr.js           saves join-qr.png (npm run qr)
+lan.js               finds this computer's home-network address
 start-bingo.bat      Windows: start the game in a window
 install-service.bat  Windows: run it in the background at boot
 uninstall-service.bat
