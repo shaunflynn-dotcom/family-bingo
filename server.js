@@ -704,9 +704,11 @@ setInterval(() => {
 }, 15000);
 
 server.listen(PORT, '0.0.0.0', async () => {
-  joinUrl = `http://${lanAddress()}:${PORT}/`;
+  // BINGO_PUBLIC_HOST overrides the address in the join link and QR code, for servers
+  // with several network adapters (Hyper-V, VPN) where the guess picks the wrong one.
+  joinUrl = `http://${process.env.BINGO_PUBLIC_HOST || lanAddress()}:${PORT}/`;
   joinQr = await QRCode.toDataURL(joinUrl, { margin: 1, width: 720, errorCorrectionLevel: 'M' });
-  console.log('\n  Home Bingo is running!\n');
+  console.log('\n  Family Bingo is running!\n');
   console.log(`  Players (iPhones): ${joinUrl}`);
   console.log(`  Caller screen:     ${joinUrl}host`);
   console.log(`  Printable QR:      ${joinUrl}qr`);

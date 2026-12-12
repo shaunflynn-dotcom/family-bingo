@@ -11,7 +11,7 @@ function lanAddress() {
   return ips.find((a) => a.startsWith('192.168.')) || ips.find((a) => a.startsWith('10.')) || ips[0];
 }
 
-const ip = process.argv[2] || lanAddress();
+const ip = process.argv[2] || process.env.BINGO_PUBLIC_HOST || lanAddress();
 if (!ip) {
   console.error('Could not find this Mac\'s network address. Pass it in: npm run qr -- 192.168.1.50');
   process.exit(1);

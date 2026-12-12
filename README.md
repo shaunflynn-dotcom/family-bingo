@@ -21,6 +21,25 @@ There is no caller. The game runs itself from the phones.
 
 The first time, macOS may ask whether to allow incoming connections for `node`. Click **Allow**, or the phones won't be able to connect.
 
+## Run it on Windows (10, 11 or Windows Server)
+
+1. Install **Node.js LTS** from [nodejs.org](https://nodejs.org), or in PowerShell: `winget install OpenJS.NodeJS.LTS`
+2. Get the files: on the GitHub page click **Code > Download ZIP** and unzip it somewhere permanent, like `C:\FamilyBingo` (or `git clone` it). The first start installs the two small packages it needs, which takes a few seconds and needs internet once.
+3. Pick how to run it:
+
+| | How | Good for |
+|---|---|---|
+| **Quick start** | Double-click `start-bingo.bat` | Game night on any PC. Close the window to stop. |
+| **Always on** | Double-click `install-service.bat` and approve the admin prompt | A server or a PC that stays on. Starts at boot, before anyone signs in, and restarts itself if it stops. |
+
+The installer also opens the firewall port for your private network and prints the addresses to use. The game writes a log to `logs\bingo.log`. To remove the background service, double-click `uninstall-service.bat` (your files are kept).
+
+**Settings on Windows:** edit `windows\settings.cmd` (remove `rem ` from a line to turn it on), then restart the game or run `install-service.bat` again. It covers the port, the address in the QR code, minimum players, starting card type and look, speed and the caller PIN.
+
+**Wrong address in the QR code?** Servers often have extra network adapters (Hyper-V, VPN), so the automatic guess can pick the wrong one. Set `BINGO_PUBLIC_HOST` in `windows\settings.cmd` to the server's real LAN address, like `192.168.1.50`.
+
+**Quick start on Windows and the firewall:** the first time, Windows asks whether to allow Node.js on networks. Allow it on **Private** networks. If phones still can't connect, make sure the server's network is set to Private, not Public.
+
 ## QR code to join
 
 - **Printable sign:** open `http://localhost:3000/qr` on the Mac while the game runs. It shows a big QR code for the right address (in Christmas colors if that look is on). Print it or put it on the TV.
@@ -74,6 +93,7 @@ BINGO_MODE=newyear BINGO_THEME=newyear npm start       # start with New Year's s
 BINGO_SPEED=8 npm start           # seconds between calls
 BINGO_COUNTDOWN=10 npm start      # seconds of countdown
 BINGO_PATTERN=blackout npm start  # line | corners | x | frame | blackout
+BINGO_PUBLIC_HOST=192.168.1.50 npm start   # address to put in the join link and QR code
 ```
 
 (Phones can still change card type, look, pattern and speed in Game settings.)
@@ -90,6 +110,10 @@ public/style.css     shared styles (incl. Christmas look)
 public/theme.js      switches the look and adds the snow
 public/qr.html       printable "Scan to play" sign
 make-qr.js           saves join-qr.png (npm run qr)
+start-bingo.bat      Windows: start the game in a window
+install-service.bat  Windows: run it in the background at boot
+uninstall-service.bat
+windows/             Windows settings and service scripts
 ```
 
 Game state lives in memory, so restarting the server ends the current game (phones will prompt to rejoin).
