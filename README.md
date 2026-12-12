@@ -2,7 +2,12 @@
 
 Multiplayer bingo for iPhones on your home Wi-Fi. One computer (a Mac, PC or anything with Node 18+) runs a small server; everyone plays in Safari. No App Store, no accounts, nothing leaves your network.
 
-## Run it
+## What you need
+
+- One computer that stays on during the game: a Mac, a Windows 10/11 PC, Windows Server or Linux, with [Node.js](https://nodejs.org) 18 or newer.
+- iPhones (or any phones) on the same Wi-Fi network.
+
+## Run it on a Mac (or Linux)
 
 ```bash
 git clone https://github.com/shaunflynn-dotcom/family-bingo.git
@@ -13,9 +18,9 @@ npm start
 
 The terminal prints the addresses:
 
-- **Players:** `http://<your-mac-ip>:3000/` (open on each iPhone)
-- **Printable QR sign:** `http://<your-mac-ip>:3000/qr`
-- **TV / control screen (optional):** `http://<your-mac-ip>:3000/host`
+- **Players:** `http://<computer-ip>:3000/` (open on each iPhone)
+- **Printable QR sign:** `http://<computer-ip>:3000/qr`
+- **TV / control screen (optional):** `http://<computer-ip>:3000/host`
 
 There is no caller. The game runs itself from the phones.
 
@@ -118,6 +123,14 @@ windows/             Windows settings and service scripts
 ```
 
 Game state lives in memory, so restarting the server ends the current game (phones will prompt to rejoin).
+
+## Troubleshooting
+
+- **Phones can't open the page:** make sure they're on the same Wi-Fi as the computer, not cellular or a guest network. Check that the computer's firewall allows Node.js (macOS: click Allow at the prompt; Windows: allow on Private networks, or run `install-service.bat`, which adds the rule).
+- **QR code shows the wrong address:** the startup output lists the computer's other addresses. Set `BINGO_PUBLIC_HOST` to the right one (see Options, or `windows\settings.cmd` on Windows).
+- **A printed QR sign stopped working:** the computer got a new IP from the router. Give it a fixed IP (a DHCP reservation in your router) so the sign keeps working.
+- **No voice on the TV screen:** click the red banner on `/host` once. Browsers block speech until the page has been clicked.
+- **Port 3000 is already in use:** start with another port, like `PORT=8080 npm start` (Windows: set `PORT` in `windows\settings.cmd`).
 
 ## Credits
 
