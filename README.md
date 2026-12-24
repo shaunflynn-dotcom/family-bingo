@@ -9,6 +9,13 @@ Multiplayer bingo for iPhones on your home Wi-Fi. One computer (a Mac, PC or any
 
 ## Run it on a Mac (or Linux)
 
+**First time on this Mac?**
+
+1. Install **Node.js LTS** from [nodejs.org](https://nodejs.org) (download the macOS installer and run it).
+2. Get the files, either way:
+   - **With git:** run the commands below. If macOS says *"The git command requires the command line developer tools"*, click **Install**. That's Apple's free developer toolkit and takes 5 to 15 minutes. Then run the command again.
+   - **Without git:** on this GitHub page click **Code > Download ZIP**, unzip it, and in Terminal `cd` into the folder (type `cd `, then drag the folder onto the Terminal window and press Return). Skip the `git clone` line below.
+
 ```bash
 git clone https://github.com/shaunflynn-dotcom/family-bingo.git
 cd family-bingo
