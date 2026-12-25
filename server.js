@@ -196,7 +196,7 @@ function callLabel(mode, n) {
 function makeNumberCard() {
   const cols = LETTERS.map((_, c) => {
     const range = Array.from({ length: 15 }, (_, i) => c * 15 + i + 1);
-    return shuffle(range).slice(0, 5).sort((x, y) => x - y);
+    return shuffle(range).slice(0, 5); // random order, not sorted
   });
   const card = Array.from({ length: 5 }, (_, r) => cols.map((col) => col[r]));
   card[2][2] = 0;
@@ -207,6 +207,8 @@ const PATTERNS = {
   line: 'Any line (row, column or diagonal)',
   corners: 'Four corners',
   x: 'Letter X (both diagonals)',
+  t: 'Letter T (top row and middle column)',
+  around: 'Around the free space (8 squares)',
   frame: 'Picture frame (outside edge)',
   blackout: 'Blackout (whole card)',
 };
@@ -226,6 +228,10 @@ function hasBingo(card, calledList, pattern) {
       return m(0, 0) && m(0, 4) && m(4, 0) && m(4, 4);
     case 'x':
       return diag1 && diag2;
+    case 't':
+      return idx.every((i) => m(0, i) && m(i, 2));
+    case 'around':
+      return [1, 2, 3].every((r) => [1, 2, 3].every((c) => m(r, c)));
     case 'frame':
       return idx.every((i) => m(0, i) && m(4, i) && m(i, 0) && m(i, 4));
     case 'blackout':

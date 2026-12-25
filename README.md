@@ -85,7 +85,7 @@ Set on any phone under **⚙️ Game settings** (only between games, so nobody c
 
 - **Card type:** *Numbers (1 to 75)*, *Christmas pictures* or *New Year's pictures*. Picture cards use 24 of 48 items (Santa, Reindeer, Hot Cocoa… or Fireworks, Champagne, Midnight Kiss, 12 Grapes…) plus a FREE center. Switching card type deals everyone a new card, so they tap FREE again.
 - **Look:** *Classic*, *Christmas* (red and green with falling snow) or *New Year's* (midnight blue and gold with falling confetti). Any look works with any card type.
-- **Win pattern:** any line, four corners, letter X, picture frame, blackout.
+- **Win pattern:** any line, four corners, letter X, letter T, around the free space, picture frame, blackout.
 - **Speed:** a call every 4, 6, 8, 10 or 15 seconds.
 
 Pictures are 3D illustrations from Microsoft's Fluent Emoji set (MIT license), stored in `public/img/`. To add or swap a picture, edit `CHRISTMAS_ITEMS` or `NEW_YEAR_ITEMS` in `server.js` (keep at least 24 each) and point its entry in `CHRISTMAS_ITEMS_IMG` / `NEW_YEAR_ITEMS_IMG` at a PNG in `public/img/`. If an image is missing, the emoji is shown instead. New patterns go in `PATTERNS` and `hasBingo()`.
@@ -104,7 +104,7 @@ BINGO_MODE=christmas BINGO_THEME=christmas npm start   # start with Christmas se
 BINGO_MODE=newyear BINGO_THEME=newyear npm start       # start with New Year's settings
 BINGO_SPEED=8 npm start           # seconds between calls
 BINGO_COUNTDOWN=10 npm start      # seconds of countdown
-BINGO_PATTERN=blackout npm start  # line | corners | x | frame | blackout
+BINGO_PATTERN=blackout npm start  # line | corners | x | t | around | frame | blackout
 BINGO_PUBLIC_HOST=192.168.1.50 npm start   # address to put in the join link and QR code
 ```
 
